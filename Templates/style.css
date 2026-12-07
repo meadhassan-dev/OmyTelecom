@@ -1,0 +1,723 @@
+/* =========================================================
+   OmyTelecom — Login Page Stylesheet
+   ========================================================= */
+
+:root {
+  --red: #e60000;
+  --red-dark: #b80000;
+  --red-soft: #ffe5e5;
+  --black: #0b0b0f;
+  --ink: #1a1a1f;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f5f6f8;
+  --white: #ffffff;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 12px 32px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 30px 70px rgba(16, 24, 40, 0.16);
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Layout ---------- */
+.auth-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+/* =========================================================
+   Left — Brand panel
+   ========================================================= */
+.brand-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  color: #fff;
+  background:
+    radial-gradient(1200px 600px at 10% 0%, #2a2a33 0%, transparent 55%),
+    linear-gradient(155deg, #0b0b0f 0%, #16161d 55%, #1f1f28 100%);
+}
+
+.brand-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(80% 70% at 60% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(80% 70% at 60% 40%, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.brand-panel__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.brand-panel__glow--one {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: rgba(230, 0, 0, 0.55);
+}
+
+.brand-panel__glow--two {
+  width: 360px;
+  height: 360px;
+  bottom: -140px;
+  left: -100px;
+  background: rgba(230, 0, 0, 0.30);
+}
+
+/* Logo */
+.brand-logo {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  width: fit-content;
+  box-shadow: var(--shadow-md);
+}
+
+.brand-logo img {
+  height: 54px;
+  width: auto;
+}
+
+/* Content */
+.brand-panel__content {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.brand-title span {
+  color: var(--red);
+}
+
+.brand-footer {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* =========================================================
+   Right — Form panel
+   ========================================================= */
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 56px);
+  background:
+    radial-gradient(700px 400px at 100% 0%, rgba(230, 0, 0, 0.06) 0%, transparent 60%),
+    var(--bg);
+}
+
+.form-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(26px, 3.2vw, 44px);
+  animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Small logo (visible on mobile; hidden on desktop where brand panel shows it) */
+.form-logo {
+  display: none;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.form-logo img {
+  height: 46px;
+  width: auto;
+  margin: 0 auto;
+}
+
+.form-header {
+  margin-bottom: 26px;
+}
+
+.form-header h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 2vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.form-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ---------- Fields ---------- */
+.login-form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  width: 19px;
+  height: 19px;
+  color: #9ca3af;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px 0 44px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fbfbfc;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.input-wrap input::placeholder {
+  color: #a1a1aa;
+}
+
+.input-wrap input:hover {
+  border-color: #d1d5db;
+}
+
+.input-wrap input:focus {
+  background: #fff;
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.12);
+}
+
+/* ---------- Select (role) ---------- */
+.input-wrap select {
+  width: 100%;
+  height: 52px;
+  padding: 0 44px 0 44px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fbfbfc;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.input-wrap select:hover {
+  border-color: #d1d5db;
+}
+
+.input-wrap select:focus {
+  background: #fff;
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.12);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 14px;
+  width: 18px;
+  height: 18px;
+  color: #9ca3af;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.input-wrap:focus-within .input-icon,
+.input-wrap:focus-within .select-arrow {
+  color: var(--red);
+}
+
+.input-wrap input:focus ~ .input-icon,
+.input-wrap input:focus + .input-icon {
+  color: var(--red);
+}
+
+/* Password field has trailing button */
+#password {
+  padding-right: 48px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #9ca3af;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: var(--ink);
+  background: #f3f4f6;
+}
+
+.toggle-password svg {
+  width: 19px;
+  height: 19px;
+}
+
+.toggle-password .eye-closed {
+  display: none;
+}
+
+.toggle-password.is-visible .eye-open {
+  display: none;
+}
+
+.toggle-password.is-visible .eye-closed {
+  display: block;
+}
+
+/* ---------- Row: remember / forgot ---------- */
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  transition: all 0.18s ease;
+}
+
+.checkbox__box svg {
+  width: 12px;
+  height: 12px;
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.18s ease;
+}
+
+.checkbox input:checked + .checkbox__box {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.checkbox input:checked + .checkbox__box svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox input:focus-visible + .checkbox__box {
+  box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.15);
+}
+
+.checkbox__label {
+  font-size: 0.88rem;
+  color: #374151;
+}
+
+/* ---------- Primary button ---------- */
+.btn-primary {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  margin-top: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, #ff1a1a 0%, var(--red) 60%, var(--red-dark) 100%);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(230, 0, 0, 0.32);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 14px 30px rgba(230, 0, 0, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 8px 18px rgba(230, 0, 0, 0.32);
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.25), 0 10px 24px rgba(230, 0, 0, 0.32);
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Tablet / small desktop */
+@media (max-width: 1024px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .brand-panel {
+    padding: 28px clamp(20px, 5vw, 48px);
+    gap: 20px;
+    min-height: auto;
+  }
+
+  .brand-panel__content,
+  .brand-footer {
+    display: none;
+  }
+
+  .brand-logo img {
+    height: 42px;
+  }
+
+  .form-panel {
+    align-items: flex-start;
+    padding: 32px 20px 48px;
+  }
+
+  .form-card {
+    max-width: 480px;
+    margin: -28px auto 0;
+  }
+}
+
+/* =========================================================
+   Mobile — refined
+   ========================================================= */
+@media (max-width: 600px) {
+  body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Compact dark hero with centered logo */
+  .brand-panel {
+    align-items: center;
+    justify-content: center;
+    padding: calc(20px + env(safe-area-inset-top)) 20px 48px;
+    min-height: 140px;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 18px 40px rgba(11, 11, 15, 0.25);
+  }
+
+  .brand-panel::after {
+    background-size: 34px 34px;
+    mask-image: radial-gradient(90% 80% at 50% 50%, #000 20%, transparent 100%);
+    -webkit-mask-image: radial-gradient(90% 80% at 50% 50%, #000 20%, transparent 100%);
+  }
+
+  .brand-panel__glow--one {
+    width: 240px;
+    height: 240px;
+    top: -120px;
+    right: -60px;
+    background: rgba(230, 0, 0, 0.6);
+  }
+
+  .brand-panel__glow--two {
+    width: 200px;
+    height: 200px;
+    bottom: -120px;
+    left: -50px;
+    background: rgba(230, 0, 0, 0.35);
+  }
+
+  .brand-logo {
+    padding: 10px 18px;
+    border-radius: 14px;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
+  }
+
+  .brand-logo img {
+    height: 36px;
+  }
+
+  /* Form area overlapping the hero */
+  .form-panel {
+    align-items: flex-start;
+    padding: 0 14px calc(30px + env(safe-area-inset-bottom));
+    background: transparent;
+  }
+
+  .form-card {
+    max-width: 100%;
+    margin: -30px auto 0;
+    padding: 28px 20px 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(11, 11, 15, 0.06);
+    box-shadow: 0 24px 55px rgba(16, 24, 40, 0.14);
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  .form-header h2 {
+    font-size: 1.55rem;
+  }
+
+  .form-header p {
+    font-size: 0.92rem;
+  }
+
+  .login-form {
+    gap: 16px;
+  }
+
+  .field {
+    gap: 9px;
+  }
+
+  .field label {
+    font-size: 0.9rem;
+  }
+
+  /* Bigger, thumb-friendly controls */
+  .input-wrap input,
+  .input-wrap select {
+    height: 54px;
+    font-size: 16px; /* prevents iOS zoom on focus */
+    border-radius: 12px;
+    padding-left: 46px;
+  }
+
+  .input-wrap select {
+    padding-right: 46px;
+  }
+
+  .input-icon {
+    left: 15px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .select-arrow {
+    right: 15px;
+  }
+
+  #password {
+    padding-right: 50px;
+  }
+
+  .toggle-password {
+    right: 7px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .checkbox__box {
+    width: 21px;
+    height: 21px;
+  }
+
+  .checkbox__label {
+    font-size: 0.92rem;
+  }
+
+  .btn-primary {
+    height: 54px;
+    margin-top: 8px;
+    border-radius: 12px;
+    font-size: 1.02rem;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Very small devices */
+@media (max-width: 380px) {
+  .brand-panel {
+    min-height: 124px;
+    padding-bottom: 42px;
+  }
+
+  .brand-logo img {
+    height: 32px;
+  }
+
+  .form-card {
+    margin-top: -26px;
+    padding: 24px 16px 26px;
+    border-radius: 20px;
+  }
+
+  .form-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .form-header p {
+    font-size: 0.88rem;
+  }
+
+  .field label {
+    font-size: 0.86rem;
+  }
+}
+
+/* Short landscape screens — keep everything reachable */
+@media (max-height: 480px) and (orientation: landscape) {
+  .auth-shell {
+    min-height: auto;
+  }
+
+  .brand-panel {
+    display: none;
+  }
+
+  .form-panel {
+    padding: 20px 16px;
+    align-items: center;
+  }
+
+  .form-card {
+    margin: 0 auto;
+    max-width: 460px;
+  }
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

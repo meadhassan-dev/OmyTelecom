@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e60000" />
+  <title>Login | OmyTelecom</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="auth-shell">
+
+    <!-- Left / Brand panel -->
+    <section class="brand-panel" aria-hidden="true">
+      <div class="brand-panel__glow brand-panel__glow--one"></div>
+      <div class="brand-panel__glow brand-panel__glow--two"></div>
+
+      <a href="#" class="brand-logo">
+        <img src="Logo.png" alt="OmyTelecom" />
+      </a>
+
+      <div class="brand-panel__content">
+        <h1 class="brand-title">Welcome back to <span>OmyTelecom</span></h1>
+      </div>
+
+      <p class="brand-footer">&copy; <span id="year">2026</span> OmyTelecom. All rights reserved.</p>
+    </section>
+
+    <!-- Right / Login form -->
+    <section class="form-panel">
+      <div class="form-card">
+
+        <div class="form-logo">
+          <img src="Logo.png" alt="OmyTelecom" />
+        </div>
+
+        <header class="form-header">
+          <h2>Sign in</h2>
+          <p>Enter your credentials to access your account.</p>
+        </header>
+
+        <form class="login-form" action="#" method="post" novalidate>
+
+          <div class="field">
+            <label for="role">Select your role</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <select id="role" name="role" required>
+                <option value="admin">Admin</option>
+                <option value="seals-man-01">Salesman 01</option>
+                <option value="seals-man-02">Salesman 02</option>
+              </select>
+              <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+              </svg>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"></path>
+                  <path d="M6.61 6.61A18.4 18.4 0 0 0 2 12s3.5 7 10 7a9.1 9.1 0 0 0 5.39-1.61"></path>
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="2" y1="2" x2="22" y2="22"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" />
+              <span class="checkbox__box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m20 6-11 11-5-5"></path>
+                </svg>
+              </span>
+              <span class="checkbox__label">Remember me</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">Sign in</button>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Show / hide password
+    const toggle = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+
+    toggle.addEventListener("click", () => {
+      const isHidden = password.type === "password";
+      password.type = isHidden ? "text" : "password";
+      toggle.classList.toggle("is-visible", isHidden);
+      toggle.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    });
+
+    // Go to home page on sign in (pass role via URL + store it)
+    document.querySelector(".login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const role = document.getElementById("role").value || "admin";
+      try {
+        localStorage.setItem("omyRole", role);
+      } catch (err) {
+        /* storage blocked (e.g. some file:// setups) — URL will carry the role */
+      }
+      window.location.href = "home.html?role=" + encodeURIComponent(role);
+    });
+  </script>
+</body>
+</html>
